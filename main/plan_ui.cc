@@ -41,6 +41,12 @@ constexpr unsigned kSectionCount =
 constexpr std::size_t kWifiVisibleRows = 6;
 constexpr std::size_t kWifiMaxKeys = 34;
 
+// 240x320 layout budget: header ends at y=56, context at 58..112,
+// content at 116..292, divider 296, one-line hint 301..320.
+constexpr int kContentTop = 116;
+constexpr int kContentTopNoProgress = 104;
+constexpr int kContentBottom = 292;
+
 enum class Page {
     Plan,
     Settings,
@@ -243,7 +249,7 @@ void build_top(const char *section_name) {
 
 void build_context(const PlanWeek &week) {
     const uint32_t color = kPhaseColor[(week.phase - 1) & 3];
-    lv_obj_t *badge = make_box(s_screen, 12, 64, 44, 22, color, 5);
+    lv_obj_t *badge = make_box(s_screen, 12, 60, 44, 22, color, 5);
     char wnum[8];
     std::snprintf(wnum, sizeof(wnum), "W%02u", week.n);
     lv_obj_t *label = make_label(badge, wnum, 0, 3, 44, kText,
@@ -252,7 +258,7 @@ void build_context(const PlanWeek &week) {
 
     char title[80];
     std::snprintf(title, sizeof(title), "%s · %s", week.fn, week.en);
-    make_label(s_screen, title, 62, 62, 166, kText);
+    make_label(s_screen, title, 62, 57, 166, kText);
 
     char sub[48];
     if (s_current_week == 0) {
@@ -268,7 +274,7 @@ void build_context(const PlanWeek &week) {
     } else {
         std::snprintf(sub, sizeof(sub), "%s · 未对时", PLAN_PHASE_NAMES[week.phase - 1]);
     }
-    lv_obj_t *sublabel = make_label(s_screen, sub, 62, 80, 166,
+    lv_obj_t *sublabel = make_label(s_screen, sub, 62, 76, 166,
                                     s_current_week == static_cast<int>(week.n)
                                         ? kAmber : kMuted);
     (void)sublabel;
@@ -280,8 +286,8 @@ void build_progress(const PlanWeek &week) {
                           (s_weekday >= 0 ? s_weekday : 0);
     const int total_days = 364;
     lv_obj_t *bar = lv_bar_create(s_screen);
-    lv_obj_set_pos(bar, 12, 98);
-    lv_obj_set_size(bar, 180, 8);
+    lv_obj_set_pos(bar, 12, 102);
+    lv_obj_set_size(bar, 120, 6);
     lv_bar_set_range(bar, 0, total_days);
     lv_bar_set_value(bar, std::min(day_index, total_days), LV_ANIM_OFF);
     lv_obj_set_style_bg_color(bar, lv_color_hex(kGrid), LV_PART_MAIN);
@@ -290,35 +296,36 @@ void build_progress(const PlanWeek &week) {
     lv_obj_set_style_radius(bar, 4, LV_PART_INDICATOR);
     char text[32];
     std::snprintf(text, sizeof(text), "第 %d 天", day_index + 1);
-    lv_obj_t *label = make_label(s_screen, text, 198, 92, 36, kMuted);
+    lv_obj_t *label = make_label(s_screen, text, 136, 96, 92, kMuted);
     (void)label;
     (void)week;
 }
 
 int content_top() {
-    return (s_current_week > 0 && s_current_week <= 52) ? 112 : 98;
+    return (s_current_week > 0 && s_current_week <= 52) ? kContentTop
+                                                        : kContentTopNoProgress;
 }
 
 void build_skeleton(const PlanWeek &week) {
-    lv_obj_t *card = make_box(s_screen, 12, content_top(), 216, 118, kPanel, 8);
+    const int top = content_top();
+    lv_obj_t *card = make_box(s_screen, 12, top, 216, 96, kPanel, 8);
     lv_obj_set_style_border_color(card, lv_color_hex(kAmber), 0);
     lv_obj_set_style_border_width(card, 3, 0);
     lv_obj_set_style_border_side(card, LV_BORDER_SIDE_LEFT, 0);
     make_wrapped(card, week.skel, 12, 10, 190, kText);
 
-    lv_obj_t *t = make_label(s_screen, "场景", 12, content_top() + 128, 216,
-                             kMuted);
-    (void)t;
+    make_label(s_screen, "场景", 12, top + 104, 216, kMuted);
     char line[120];
     std::snprintf(line, sizeof(line), "1 %s", week.scenes[0]);
-    make_wrapped(s_screen, line, 12, content_top() + 148, 216, kText);
+    make_wrapped(s_screen, line, 12, top + 124, 216, kText);
     std::snprintf(line, sizeof(line), "2 %s", week.scenes[1]);
-    make_wrapped(s_screen, line, 12, content_top() + 172, 216, kText);
+    make_wrapped(s_screen, line, 12, top + 146, 216, kText);
 }
 
 void build_variant(const PlanWeek &week, int index) {
     const PlanVar &variant = week.vars[index];
-    lv_obj_t *card = make_box(s_screen, 12, content_top(), 216, 150, kPanel, 8);
+    const int top = content_top();
+    lv_obj_t *card = make_box(s_screen, 12, top, 216, 132, kPanel, 8);
     lv_obj_set_style_border_color(card, lv_color_hex(kAmber), 0);
     lv_obj_set_style_border_width(card, 3, 0);
     lv_obj_set_style_border_side(card, LV_BORDER_SIDE_LEFT, 0);
@@ -330,7 +337,7 @@ void build_variant(const PlanWeek &week, int index) {
 
     char hint[96];
     std::snprintf(hint, sizeof(hint), "变体 %d / 3 · 骨架不变，只换内容", index + 1);
-    make_label(s_screen, hint, 12, content_top() + 160, 216, kMuted);
+    make_label(s_screen, hint, 12, top + 140, 216, kMuted);
 }
 
 void build_example(const PlanWeek &week, int index) {
@@ -338,12 +345,11 @@ void build_example(const PlanWeek &week, int index) {
     static const uint32_t kLevelColor[3] = {kGreen, 0x2F6690, kAmber};
     const uint32_t color = kLevelColor[index & 3];
 
-    // Scrollable container: an L3 prompt plus its answer can exceed the
-    // viewport, and the device has no touch screen.
+    const int top = content_top();
     lv_obj_t *cont = lv_obj_create(s_screen);
     lv_obj_remove_style_all(cont);
-    lv_obj_set_pos(cont, 12, content_top());
-    lv_obj_set_size(cont, 216, 296 - content_top());
+    lv_obj_set_pos(cont, 12, top);
+    lv_obj_set_size(cont, 216, kContentBottom - top);
     lv_obj_set_scrollbar_mode(cont, LV_SCROLLBAR_MODE_OFF);
     lv_obj_set_style_pad_all(cont, 0, 0);
 
@@ -352,13 +358,13 @@ void build_example(const PlanWeek &week, int index) {
                               &lv_font_montserrat_14);
     set_centered(cl);
 
-    lv_obj_t *prompt = make_wrapped(cont, example.text, 0, 30, 216, kText);
+    lv_obj_t *prompt = make_wrapped(cont, example.text, 0, 28, 216, kText);
     lv_obj_update_layout(cont);
-    int y = 30 + lv_obj_get_height(prompt) + 8;
+    int y = 28 + lv_obj_get_height(prompt) + 4;
 
     if (example.answer) {
-        // English answers go up to ~130 characters; the 14 px Latin font keeps
-        // the longest ones inside the 232 px content area without scrolling.
+        // English answers reach ~130 characters; 14 px Latin text keeps the
+        // longest one within the 176 px content area.
         make_wrapped(cont, example.answer, 0, y, 216, kAmber,
                      &lv_font_montserrat_14);
     } else {
@@ -372,33 +378,31 @@ void build_days(const PlanWeek &week) {
         const bool today = i == s_weekday && s_current_week > 0 &&
                            s_current_week <= 52 &&
                            static_cast<int>(week.n) == s_current_week;
-        lv_obj_t *row = make_box(s_screen, 12, y, 216, 26,
+        lv_obj_t *row = make_box(s_screen, 12, y, 216, 24,
                                  today ? kAmberSoft : kPanel, 5);
-        lv_obj_t *day = make_label(row, PLAN_DAYS[i][0], 6, 5, 34,
-                                   today ? kAmber : kMuted);
-        (void)day;
-        char task[160];
-        std::snprintf(task, sizeof(task), "%s", PLAN_DAYS[i][1]);
-        make_wrapped(row, task, 42, 4, 170, today ? kText : kMuted);
-        y += 30;
+        make_label(row, PLAN_DAYS[i][0], 6, 2, 32,
+                   today ? kAmber : kMuted);
+        // One line per day: 7 rows * 25 px fits 116..291; longer tasks are
+        // ellipsized rather than spilling into the next row.
+        make_label(row, PLAN_DAYS[i][1], 40, 2, 172,
+                   today ? kText : kMuted);
+        y += 25;
     }
 }
 
 void build_check(const PlanWeek &week) {
-    lv_obj_t *card = make_box(s_screen, 12, content_top(), 216, 96, kPanel, 8);
-    lv_obj_t *t = make_label(card, "本周只查", 12, 10, 192, kMuted);
-    (void)t;
-    make_wrapped(card, week.check, 12, 34, 192, kAmber);
-    make_wrapped(card, "其余错误先放着，下周再收。", 12, 62, 192, kMuted);
+    const int top = content_top();
+    lv_obj_t *card = make_box(s_screen, 12, top, 216, 84, kPanel, 8);
+    make_label(card, "本周只查", 12, 8, 192, kMuted);
+    make_wrapped(card, week.check, 12, 32, 192, kAmber);
+    make_label(card, "其余错误先放着，下周再收。", 12, 58, 192, kMuted);
 
-    lv_obj_t *t2 = make_label(s_screen, "练习场景", 12, content_top() + 110,
-                              216, kMuted);
-    (void)t2;
+    make_label(s_screen, "练习场景", 12, top + 100, 216, kMuted);
     char line[120];
     std::snprintf(line, sizeof(line), "1 %s", week.scenes[0]);
-    make_wrapped(s_screen, line, 12, content_top() + 132, 216, kText);
+    make_wrapped(s_screen, line, 12, top + 120, 216, kText);
     std::snprintf(line, sizeof(line), "2 %s", week.scenes[1]);
-    make_wrapped(s_screen, line, 12, content_top() + 156, 216, kText);
+    make_wrapped(s_screen, line, 12, top + 142, 216, kText);
 }
 
 void build_plan() {
@@ -423,7 +427,7 @@ void build_plan() {
     }
 
     make_box(s_screen, 12, 296, 216, 1, kGrid);
-    lv_obj_t *hint = make_label(s_screen, "上下换周  确定下一板块  长按设置",
+    lv_obj_t *hint = make_label(s_screen, "上下换周 确定翻页 长按设置",
                                 12, 301, 216, kMuted);
     set_centered(hint);
 
