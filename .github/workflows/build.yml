@@ -1,0 +1,75 @@
+name: build-firmware
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Data check + fonts + ESP32-C3 firmware
+    runs-on: ubuntu-22.04
+    container:
+      image: espressif/idf:release-v5.5
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install host tools
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends curl ca-certificates
+
+      - name: Node.js (for lv_font_conv)
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Extract and validate 52-week plan data
+        run: |
+          python3 tools/plan/extract_plan.py 52-week-plan.html main
+
+      - name: Generate LVGL fonts
+        env:
+          FEED_XML: main/plan_data.c
+        run: bash tools/fonts/generate_fonts.sh
+
+      - name: Set target and build
+        run: |
+          . /opt/esp/idf/export.sh >/dev/null
+          idf.py set-target esp32c3
+          idf.py build
+
+      - name: Verify app fits the 3 MB factory partition
+        run: |
+          python3 - <<'PY'
+          import os, sys
+          limit = 0x300000  # factory partition, see partitions.csv
+          size = os.path.getsize("build/Week52.bin")
+          print(f"App size: {size} bytes ({size/1024/1024:.2f} MiB), limit {limit}")
+          if size > limit:
+              sys.exit(f"App overflow: {size} > {limit}")
+          PY
+
+      - name: Merge flashable full image
+        run: |
+          . /opt/esp/idf/export.sh >/dev/null
+          esptool.py --chip esp32c3 merge-bin \
+            -o Week52-full.bin --format raw \
+            0x0 build/bootloader/bootloader.bin \
+            0x8000 build/partition_table/partition-table.bin \
+            0x10000 build/Week52.bin
+          ls -la Week52-full.bin build/Week52.bin
+
+      - name: Upload firmware artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: Week52-firmware
+          if-no-files-found: error
+          path: |
+            Week52-full.bin
+            build/Week52.bin
+            main/pod_font.c
+            main/pod_font_cjk.c

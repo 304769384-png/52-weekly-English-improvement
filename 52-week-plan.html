@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>52 周英语句型计划 · B1 → C1</title>
+<style>
+:root{
+  --bg:#f6f5f1; --card:#fffefb; --ink:#1d1c1a; --muted:#6b6862;
+  --line:#e2ded4; --accent:#b4462f; --accent-soft:#f3e5e0;
+  --p1:#3d7a5a; --p2:#2f6690; --p3:#8a5a2b; --p4:#6a4c93;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:"PingFang SC","Noto Sans SC","Instrument Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  font-size:15px;line-height:1.65;
+}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px 120px}
+
+/* ---------- top bar ---------- */
+header.top{
+  position:sticky;top:0;z-index:50;background:rgba(246,245,241,.92);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
+}
+.top-inner{max-width:960px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{font-weight:700;letter-spacing:.02em}
+.brand small{display:block;font-weight:400;color:var(--muted);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.now{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted)}
+.now b{color:var(--accent);font-size:15px}
+.btn{
+  border:1px solid var(--line);background:var(--card);color:var(--ink);
+  padding:6px 12px;border-radius:999px;font-size:13px;cursor:pointer;font-family:inherit;
+}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.bar{height:4px;background:#e9e5dc}
+.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .4s}
+
+/* ---------- hero ---------- */
+.hero{padding:44px 0 10px}
+.hero h1{font-size:30px;line-height:1.3;margin:0 0 10px;letter-spacing:-.01em}
+.hero p{color:var(--muted);margin:0;max-width:640px}
+.meta{display:flex;gap:26px;margin-top:22px;flex-wrap:wrap}
+.meta div{font-size:13px;color:var(--muted)}
+.meta b{display:block;font-size:22px;color:var(--ink);font-weight:600}
+
+/* ---------- method ---------- */
+section.block{margin-top:44px}
+h2.sec{font-size:19px;margin:0 0 14px;display:flex;align-items:center;gap:10px}
+h2.sec:before{content:"";width:3px;height:18px;background:var(--accent);border-radius:2px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px}
+.box h3{margin:0 0 8px;font-size:14px;letter-spacing:.02em}
+.box p{margin:0;color:var(--muted);font-size:13.5px}
+.box ul{margin:6px 0 0;padding-left:18px;color:var(--muted);font-size:13.5px}
+.box li{margin:3px 0}
+.tagline{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:var(--accent);letter-spacing:.03em}
+
+/* ---------- phase nav ---------- */
+.phase-nav{display:flex;gap:8px;flex-wrap:wrap;margin:36px 0 8px}
+.phase-nav button{
+  border:1px solid var(--line);background:var(--card);border-radius:999px;
+  padding:6px 14px;font-size:13px;cursor:pointer;font-family:inherit;color:var(--muted)
+}
+.phase-nav button.on{border-color:var(--ink);color:var(--ink);font-weight:600}
+
+/* ---------- week card ---------- */
+.week{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  margin:12px 0;scroll-margin-top:96px;overflow:hidden;transition:box-shadow .25s,border-color .25s
+}
+.week.current{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.week summary{
+  list-style:none;cursor:pointer;padding:16px 18px;display:flex;align-items:center;gap:14px;
+}
+.week summary::-webkit-details-marker{display:none}
+.wnum{
+  flex:0 0 auto;width:52px;height:52px;border-radius:12px;display:grid;place-items:center;
+  font-family:ui-monospace,monospace;font-size:12px;font-weight:700;color:#fff;letter-spacing:.02em
+}
+.p1 .wnum{background:var(--p1)} .p2 .wnum{background:var(--p2)}
+.p3 .wnum{background:var(--p3)} .p4 .wnum{background:var(--p4)}
+.wtitle{flex:1;min-width:0}
+.wtitle b{display:block;font-size:15.5px;font-weight:600}
+.wtitle span{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+.badge{
+  flex:0 0 auto;font-size:11px;padding:3px 9px;border-radius:999px;
+  background:var(--accent);color:#fff;letter-spacing:.06em
+}
+.done-badge{background:#3d7a5a}
+.wbody{border-top:1px solid var(--line);padding:4px 18px 20px}
+.row{padding:14px 0;border-bottom:1px dashed var(--line)}
+.row:last-child{border-bottom:0}
+.row .k{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.skel{
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;
+  background:#f4f1ea;border-left:3px solid var(--accent);border-radius:6px;padding:10px 12px;line-height:1.6
+}
+.vars{display:grid;gap:8px}
+.var{font-size:13.5px;color:#3c3a36}
+.var em{font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:1px 5px;margin-right:7px}
+.ex{margin:0}
+.ex li{font-size:14px;margin:8px 0;list-style:none;padding-left:0}
+.ex .lv{
+  display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.06em;
+  padding:1px 6px;border-radius:4px;margin-right:8px;vertical-align:2px;
+  background:#eee9df;color:#5d5a52
+}
+.ex .zh{display:block;color:var(--muted);font-size:12.5px;margin:3px 0 0 0}
+.days{display:grid;gap:6px}
+.day{display:flex;gap:10px;font-size:13.5px;color:#3c3a36}
+.day b{flex:0 0 46px;color:var(--muted);font-weight:500;font-size:12.5px;padding-top:1px}
+.chk{font-size:13.5px}
+.chk b{color:var(--accent)}
+.footer-note{
+  margin-top:50px;padding-top:18px;border-top:1px solid var(--line);
+  color:var(--muted);font-size:12.5px
+}
+@media(max-width:720px){
+  .grid2,.grid3{grid-template-columns:1fr}
+  .hero h1{font-size:24px}
+  .wnum{width:44px;height:44px;font-size:11px}
+  .now{width:100%;margin-left:0;justify-content:space-between}
+}
+@media print{
+  header.top,.phase-nav,.btn{display:none}
+  .week{break-inside:avoid}
+  .week .wbody{display:block!important}
+  details{display:block}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-inner">
+    <div class="brand">52 周句型计划<small>B1 → C1 · sentence patterns</small></div>
+    <div class="now">
+      <span id="dateLabel"></span>
+      <b id="weekLabel"></b>
+      <button class="btn" id="jumpBtn">回到本周</button>
+    </div>
+  </div>
+  <div class="bar"><i id="barFill"></i></div>
+</header>
+
+<div class="wrap">
+
+  <div class="hero">
+    <h1>一年，52 个功能，<br>从 B1 走到 C1 的句式路线</h1>
+    <p>每天 15 分钟：3 分钟复习 · 5 分钟造句 · 5 分钟脱稿说 · 2 分钟三查。每周一个新骨架，四周一循环，第五周必须回到第一周。</p>
+    <div class="meta">
+      <div>起点<b>2026.11.26</b></div>
+      <div>当前<b id="mWeek">—</b></div>
+      <div>已走<b id="mDays">—</b></div>
+      <div>剩余<b id="mLeft">—</b></div>
+    </div>
+  </div>
+
+  <section class="block">
+    <h2 class="sec">怎么用这一页</h2>
+    <div class="grid3">
+      <div class="box">
+        <h3>L1 换词</h3>
+        <p>骨架不动，只把名词换成你产线上的词。练“词汇提取”，是最容易的一档。</p>
+      </div>
+      <div class="box">
+        <h3>L2 换时态 / 人称</h3>
+        <p>We → I，will → last week。练时态与主语一致，也练“同一件事的两种说法”。</p>
+      </div>
+      <div class="box">
+        <h3>L3 反译</h3>
+        <p>先写中文，再自己译，<b>不看英文原句</b>。这一档暴露真实基线，每天只做一句。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2 class="sec">每天 15 分钟</h2>
+    <div class="grid2">
+      <div class="box">
+        <h3>四段固定节奏</h3>
+        <ul>
+          <li><b>0–3′</b> 复习队列：前 3 周骨架各造 1 句</li>
+          <li><b>3–8′</b> 造句：L1 或 L2 一句 + L3 一句（写）</li>
+          <li><b>8–13′</b> 脱稿说：只看中文提示，连说 3 遍，第 3 遍录音</li>
+          <li><b>13–15′</b> 三查：只查本周定额，不要五条全做</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>造完先自查，再求反馈</h3>
+        <ul>
+          <li>回译：遮住英文，只看英文反译成中文，看意思有没有走样</li>
+          <li>反馈只问三件事：错在哪个词 · 错在哪一类 · 最小改动</li>
+          <li><b>不要让 AI 重写整句</b>，否则你只学会那一句</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2 class="sec">四个阶段</h2>
+    <div class="grid2">
+      <div class="box"><h3 style="color:var(--p1)">P1 · W1–13 交易型</h3><p>安排、汇报、确认、描述问题、请求支持。目标：把日常信息交换说清楚。</p></div>
+      <div class="box"><h3 style="color:var(--p2)">P2 · W14–26 协调型</h3><p>澄清、重述、同意/异议、建议、方案、风险。目标：能上桌讨论。</p></div>
+      <div class="box"><h3 style="color:var(--p3)">P3 · W27–39 论证型</h3><p>结果、因果、让步、权衡、推动决策、向上汇报。目标：能影响决定。</p></div>
+      <div class="box"><h3 style="color:var(--p4)">P4 · W40–52 高级</h3><p>主持、控场、谈判、反馈、带人、复杂条件、礼貌间接。目标：能主导场面。</p></div>
+    </div>
+  </section>
+
+  <div class="phase-nav" id="phaseNav">
+    <button data-p="all" class="on">全部 52 周</button>
+    <button data-p="1">P1 交易型</button>
+    <button data-p="2">P2 协调型</button>
+    <button data-p="3">P3 论证型</button>
+    <button data-p="4">P4 高级</button>
+  </div>
+
+  <div id="weeks"></div>
+
+  <div class="footer-note">
+    <p><b>验收（不要用感觉）</b>：4 周 — L3 必改率 ≤35%、10 秒成句、能说出 2 个“骨架装不下”的场景；8 周 — 脱稿 90 秒卡顿 &gt;5 秒的次数 ≤2、自查命中率 ≥50%；12 周 — 论证功能能接住 2 次追问、10 分钟会议能复述 3 个动作项。</p>
+    <p>起点 2026-11-26。打开页面会自动定位到当前周；周数按“距起点第几天 ÷ 7”计算，跨年、跨时区均按本地时间。</p>
+  </div>
+</div>
+
+<script>
+const START = new Date(2026, 10, 26); // 2026-11-26 local
+
+const WEEKS = [
+{n:1,p:1,fn:"安排与承诺",en:"Arranging & committing",
+ skel:"We will arrange a [X-minute] [event] to [purpose] by [time].",
+ vars:[["过去","Last week we arranged a 45-minute drill to test the fallback."],
+       ["换人","We arranged for the vendor to join the review on Friday."],
+       ["换动词","We scheduled a 30-minute sync to align on the timeline."]],
+ ex:[["L1","We will arrange a 30-minute line review to check the containment plan by Thursday."],
+     ["L2","Last month we arranged a 60-minute drill to test the backup chamber."],
+     ["L3","我们会在周五前安排一次一小时的技术评审，确认新治具的公差。","We will arrange a one-hour technical review to confirm the tolerance of the new fixture by Friday."]],
+ chk:"冠词 · 介词 · 连字符",
+ sc:["周末产线升级排期","客户来厂审核安排"]},
+
+{n:2,p:1,fn:"汇报进度",en:"Reporting progress",
+ skel:"We have [done X] since [time], and [Y] is on track / behind.",
+ vars:[["进行中","Testing has been running since Monday and is 80 percent done."],
+       ["落后","Two items are behind: firmware and fixture validation."],
+       ["已闭环","The sensor replacement is closed; calibration is open."]],
+ ex:[["L1","We have finished the firmware upgrade since last Friday, and calibration is on track."],
+     ["L2","We had finished the carrier validation by the end of October, and the ECN was on track."],
+     ["L3","传感器已经换完，校准落后两天，我们计划周六加班补回来。","We have completed the sensor replacement. Calibration is two days behind, and we plan to recover it with overtime on Saturday."]],
+ chk:"现在完成时 · 冠词 · 介词",
+ sc:["周会进度汇报","给客户的周报"]},
+
+{n:3,p:1,fn:"确认信息",en:"Confirming information",
+ skel:"Just to confirm — do you mean [X] or [Y]?",
+ vars:[["间接问","When you say [X], do you mean [Y]?"],
+       ["回述确认","So the plan is [X], correct?"],
+       ["请求确认","Can I confirm that [X]?"]],
+ ex:[["L1","Just to confirm — do you mean four units per cycle or four units per day?"],
+     ["L2","Just to confirm — did you mean the ECN was approved last week?"],
+     ["L3","我确认一下：你说的“下周完成”，是指周五下班前，还是下周日之前？","Just to confirm — when you say done next week, do you mean by Friday end of day, or by Sunday?"]],
+ chk:"冠词 · 介词 · 语序",
+ sc:["电话会议后回邮件确认","口头需求转书面"]},
+
+{n:4,p:1,fn:"描述问题",en:"Describing a problem",
+ skel:"[X] failed [N] times / is showing [error], and it started [when].",
+ vars:[["停机","The module stopped working at nine and has not recovered."],
+       ["误判","We are seeing false rejections on qualified units."],
+       ["漂移","The pressure is not stable and needs manual adjustment every hour."]],
+ ex:[["L1","The detection module failed twice this morning and is showing error code 21."],
+     ["L2","The chamber pressure was unstable last week and needed manual adjustment every hour."],
+     ["L3","传感器从周一开始漂移，今天的误判率到了 3%，我先切到人工复判。","The sensor has drifted since Monday. The false rejection rate reached three percent today, so I switched to manual review first."]],
+ chk:"时态 · 冠词 · 单复数",
+ sc:["产线异常报警","客户投诉现场"]},
+
+{n:5,p:1,fn:"请求支持",en:"Asking for support",
+ skel:"Could you support us with [X] by [time]?",
+ vars:[["现场","We need your on-site support to [X]."],
+       ["派人","Can you assign one engineer to [X]?"],
+       ["要资源","I would like to ask for [X] to close this."]],
+ ex:[["L1","Could you support us with one FA engineer by Thursday, so we can close the case?"],
+     ["L2","Last time you supported us with an on-site engineer, and it saved two days."],
+     ["L3","能不能派一名硬件工程师周四来现场，帮我们确认治具的接触阻抗？","Could you assign one hardware engineer on site this Thursday to confirm the contact resistance of the fixture?"]],
+ chk:"介词 · 冠词 · 语序",
+ sc:["向 HWTE 借人","向客户要数据"]},
+
+{n:6,p:1,fn:"说明原因",en:"Explaining causes",
+ skel:"[Result] happened because [cause]; that is why we [action].",
+ vars:[["客观原因","The delay is due to [X]."],
+       ["根因","The root cause is [X], not [Y]."],
+       ["损失","We lost two days because [X]."]],
+ ex:[["L1","The delay is due to a parts shortage, so we pushed the upgrade to next week."],
+     ["L2","The batch failed because the old images were still on the station."],
+     ["L3","根本原因是新软件和旧软件冲突，不是操作员的问题。","The root cause is a conflict between the new and the old software, not an operator error."]],
+ chk:"冠词 · 介词 · 时态",
+ sc:["延迟说明","不良原因初判"]},
+
+{n:7,p:1,fn:"拒绝与推后",en:"Declining & postponing",
+ skel:"We can't [do X] until [condition]; we suggest [alternative].",
+ vars:[["推期","We have to push [X] to [date]."],
+       ["不可行但给方案","That is not feasible this week, but we can do [Y]."],
+       ["宁可不做","We would rather wait than [X]."]],
+ ex:[["L1","We cannot start the upgrade until the parts arrive, so we suggest moving it to next Tuesday."],
+     ["L2","We could not release the report until the ECN was approved."],
+     ["L3","这周做不完，但我可以先给你一版内部草稿，正式版下周三。","We cannot finish it this week, but I can give you an internal draft first, and the formal version by next Wednesday."]],
+ chk:"介词 · 冠词 · 时态",
+ sc:["回绝客户加需求","推后不紧急的会议"]},
+
+{n:8,p:1,fn:"期限与时间点",en:"Deadlines & timing",
+ skel:"We need [X] by [date] / within [N] working days.",
+ vars:[["最晚","No later than Friday."],
+       ["当天","By end of day Thursday."],
+       ["时长","Within three working days."]],
+ ex:[["L1","We need the customer approval by Friday so we can keep the weekend window."],
+     ["L2","The supplier promised the parts within ten working days, but they arrived late."],
+     ["L3","请在三个工作日内回复，否则我们会把排期推到下个月。","Please reply within three working days; otherwise we will push the schedule to next month."]],
+ chk:"介词 · 数字与连字符 · 冠词",
+ sc:["催客户批 ECN","约定交付日"]},
+
+{n:9,p:1,fn:"汇报状态",en:"Status update",
+ skel:"The current status is [X]; we are at [N] percent.",
+ vars:[["分项","Two of the three items are closed."],
+       ["对表","We are on track for [date]."],
+       ["无变化","The status has not changed since Monday."]],
+ ex:[["L1","The current status is: firmware done, sensor pending, calibration not started."],
+     ["L2","Last Friday we were at 60 percent; now we are at 85 percent."],
+     ["L3","目前三个动作完成两个，校准还没开始，整体进度 70%。","Two of the three actions are complete. Calibration has not started. Overall we are at 70 percent."]],
+ chk:"冠词 · 单复数 · 时态",
+ sc:["每日站会","项目看板更新"]},
+
+{n:10,p:1,fn:"要资源",en:"Requesting resources",
+ skel:"We need [N] more [people/shifts] to [purpose].",
+ vars:[["加人","One extra shift would close the gap."],
+       ["短期","We need two technicians for three days."],
+       ["警告","Without [X], we will miss [date]."]],
+ ex:[["L1","We need two more technicians for three days to finish the calibration."],
+     ["L2","Last quarter we added one night shift, and the backlog cleared in two weeks."],
+     ["L3","如果能加一个夜班，我们可以在周五前把积压清完。","If we can add one night shift, we can clear the backlog by Friday."]],
+ chk:"冠词 · 单复数 · 条件句",
+ sc:["申请加班","申请临时工位"]},
+
+{n:11,p:1,fn:"优先级",en:"Priority",
+ skel:"This is a [P0/P1] issue; please treat it as the top priority.",
+ vars:[["排序","We will handle [X] after [Y]."],
+       ["三档","The order is: safety, quality, schedule."],
+       ["阻断","This blocks the line, so it comes first."]],
+ ex:[["L1","This is a P0 issue because the line is down; please treat it as the top priority."],
+     ["L2","Last week the priority was quality; this week it is schedule."],
+     ["L3","这件事排在质量后面，但比其他所有事都优先。","This comes after quality, but ahead of everything else."]],
+ chk:"冠词 · 介词 · 语序",
+ sc:["资源冲突仲裁","多项目排队"]},
+
+{n:12,p:1,fn:"流程与规则",en:"Process & rules",
+ skel:"Per the process, [X] requires [approval/record]; without it, we cannot [Y].",
+ vars:[["前置条件","This needs customer approval before release."],
+       ["硬规则","The rule is: no handover, no test."],
+       ["补动作","Please raise an ECN first."]],
+ ex:[["L1","Per the process, a fixture change requires customer approval before release."],
+     ["L2","Last time we skipped the handover record, and the case came back to us."],
+     ["L3","按规定，没有交接记录我们不能测试，请先补一张工单。","Per the process, we cannot test without a handover record. Please raise a work order first."]],
+ chk:"冠词 · 介词 · 情态",
+ sc:["拒绝无单测试","变更需要 ECN"]},
+
+{n:13,p:1,fn:"复盘周 · 巩固 P1",en:"Review week",
+ skel:"（不学新骨架）从 W1–W12 里挑 3 个最不顺的，各造 2 句 L3。",
+ vars:[["挑法","哪个骨架你要想 5 秒以上，就重练它。"],
+       ["检验","不看笔记，10 秒内说出骨架 + 一句例子。"],
+       ["记录","写下 3 条“这个骨架装不下”的场景。"]],
+ ex:[["L1","用你本周真实邮件里的句子，替换 W2 骨架的宾语。"],
+     ["L2","把 W4 的描述改成过去时，讲上周的停机。"],
+     ["L3","用 W1、W5、W11 三个骨架，各写一句你这周真要说的话。"],],
+ chk:"全部五条（冠词/介词/名词化/词形/冗余）",
+ sc:["季度小结","自评与下周排期"]},
+
+{n:14,p:2,fn:"澄清",en:"Clarifying",
+ skel:"When you say [X], do you mean [Y]?",
+ vars:[["确认理解","I want to make sure I understand: [X]."],
+       ["问定义","Could you clarify what you mean by [X]?"],
+       ["给选项","Is it A, or is it B?"]],
+ ex:[["L1","When you say full function testing, do you mean the regression suite or the new features?"],
+     ["L2","When you said next week, did you mean before or after the holiday?"],
+     ["L3","你说的“稳定”，是指连续三天没有误报，还是指压力波动在范围内？","When you say stable, do you mean no false alarms for three days, or pressure within range?"]],
+ chk:"冠词 · 介词 · 语序",
+ sc:["需求含糊的会议","跨部门术语不一致"]},
+
+{n:15,p:2,fn:"重述",en:"Paraphrasing back",
+ skel:"So what you're saying is [X]; is that right?",
+ vars:[["回放","Let me play that back: [X]."],
+       ["确认理解","If I understand correctly, [X]."],
+       ["收口","So the decision is [X], and [Y] stays open."]],
+ ex:[["L1","So what you are saying is the tolerance must stay within 0.05 millimeter; is that right?"],
+     ["L2","So the plan changed: the second tool is cancelled, correct?"],
+     ["L3","我复述一下：你们要的是先把产能提上去，成本可以后面再谈。","Let me play that back: you want capacity first, and cost can wait."]],
+ chk:"冠词 · 时态 · 语序",
+ sc:["会议结束前收口","电话里对齐结论"]},
+
+{n:16,p:2,fn:"同意",en:"Agreeing",
+ skel:"I agree with [X]; that works for us.",
+ vars:[["认同","That makes sense to me."],
+       ["对齐","We are aligned on [X]."],
+       ["可以接受","That works for us as long as [X]."]],
+ ex:[["L1","I agree with the fixture change; that works for us."],
+     ["L2","We were aligned on the timeline last week, and nothing has changed."],
+     ["L3","我同意你的判断，这个方案风险最低。","I agree with your judgement; this option carries the lowest risk."]],
+ chk:"冠词 · 介词 · 单复数",
+ sc:["评审会表态","邮件确认方案"]},
+
+{n:17,p:2,fn:"部分同意",en:"Partial agreement",
+ skel:"I agree with [X], but [Y] is still a concern.",
+ vars:[["先肯定","You are right about [X]; my concern is [Y]."],
+       ["分歧点","I see it differently on [Y]."],
+       ["有条件","I am fine with [X] as long as [Y]."]],
+ ex:[["L1","I agree with the four-slot design, but the calibration time is still a concern."],
+     ["L2","You were right about the software; my concern was the data purge."],
+     ["L3","你说得对，产能确实上去了，但我担心的是维护成本。","You are right that capacity went up, but my concern is the maintenance cost."]],
+ chk:"冠词 · 介词 · 从句",
+ sc:["方案评审","预算讨论"]},
+
+{n:18,p:2,fn:"提出异议",en:"Disagreeing",
+ skel:"I see your point, but the risk is [X].",
+ vars:[["不同看法","I have a different view on [X], because [Y]."],
+       ["未被说服","I am not convinced that [X] will work."],
+       ["要证据","What data do we have on [X]?"]],
+ ex:[["L1","I see your point, but the risk is that one tool cannot cover both peaks."],
+     ["L2","I was not convinced last time, and the batch failure proved it."],
+     ["L3","我理解你的考虑，但风险是一台设备停机会同时影响两个项目。","I see your point, but the risk is that one tool down would hit both programs at once."]],
+ chk:"冠词 · 介词 · 从句",
+ sc:["不同意客户要求","反对压缩验证"]},
+
+{n:19,p:2,fn:"给建议",en:"Suggesting",
+ skel:"What if we [do X]? That would [result].",
+ vars:[["分步","I would suggest [X] first, then [Y]."],
+       ["选项","One option is to [X]."],
+       ["换角度","Have we considered [X]?"]],
+ ex:[["L1","What if we validate single-slot against four-slot first? That would protect consistency."],
+     ["L2","I suggested a data purge before validation, and it became the rule."],
+     ["L3","建议先跑一周小批量，再全量切换。","I would suggest running a small batch for one week before the full switch."]],
+ chk:"冠词 · 动词形式 · 介词",
+ sc:["改善提案","风险预防建议"]},
+
+{n:20,p:2,fn:"提方案",en:"Presenting options",
+ skel:"We propose two options: [A] and [B].",
+ vars:[["对比","Option A is faster; option B is safer."],
+       ["推荐","My recommendation is A, because [reason]."],
+       ["留口","If neither works, we can also consider [C]."]],
+ ex:[["L1","We propose two options: buy the second tool, or share one tool with a new carrier."],
+     ["L2","We proposed the same two options last quarter, and the customer chose B."],
+     ["L3","我们有两个选择：加人，或者把重复工作做成工具。","We have two options: add people, or turn the repeated work into a tool."]],
+ chk:"冠词 · 单复数 · 介词",
+ sc:["给管理层出选择题","客户方案对比"]},
+
+{n:21,p:2,fn:"比较选项",en:"Comparing options",
+ skel:"[A] is faster, while [B] is safer; I recommend [X] because [reason].",
+ vars:[["取舍","The trade-off is speed versus risk."],
+       ["量化","A saves money; B saves time."],
+       ["相比","Compared with last year, this option saves [X]."]],
+ ex:[["L1","Option A is faster, while option B is safer; I recommend B because the line cannot stop."],
+     ["L2","Compared with last year, this option saves two operators and 50 square meters."],
+     ["L3","便宜的那个要等六周，快的那个贵三成，我建议选快的。","The cheaper option takes six weeks; the faster one costs 30 percent more. I recommend the faster one."]],
+ chk:"比较级 · 冠词 · 介词",
+ sc:["设备选型","供应商比价"]},
+
+{n:22,p:2,fn:"风险与兜底",en:"Risk & mitigation",
+ skel:"The biggest risk is [X]; the mitigation is [Y].",
+ vars:[["两类风险","There are two risks: [A] and [B]."],
+       ["兜底","If [X] fails, our fallback is [Y]."],
+       ["触发条件","We will trigger the fallback if [X] happens."]],
+ ex:[["L1","The biggest risk is single-tool dependency; the mitigation is a backup slot on the second line."],
+     ["L2","Last time we underestimated the data risk, and it escaped to production once."],
+     ["L3","最大的风险是软件依赖，兜底方案是手工模式加主管审批。","The biggest risk is software dependency; the fallback is a manual mode with supervisor approval."]],
+ chk:"冠词 · 介词 · 单复数",
+ sc:["风险评估表","汇报前预判追问"]},
+
+{n:23,p:2,fn:"保证与承诺",en:"Committing",
+ skel:"I will make sure [X] is done by [date].",
+ vars:[["个人承诺","You have my commitment on [X]."],
+       ["跟进","I will personally follow up on [Y]."],
+       ["提前预警","If I see a delay, I will tell you one day ahead."]],
+ ex:[["L1","I will make sure the calibration report is signed off by Friday."],
+     ["L2","I promised the same last month, and it was delivered on time."],
+     ["L3","我保证在周五前把报告发给你，如果来不及我提前一天告诉你。","I will make sure you get the report by Friday. If I see a delay, I will tell you one day ahead."]],
+ chk:"时态 · 冠词 · 介词",
+ sc:["向上承诺","对客户承诺"]},
+
+{n:24,p:2,fn:"交接",en:"Handover",
+ skel:"I will hand over [X] to [person] by [date].",
+ vars:[["接管","[Person] will take over [X] from Monday."],
+       ["交接包","The handover pack includes [items]."],
+       ["确认","Please confirm you have everything you need."]],
+ ex:[["L1","I will hand over the fixture project to Logan by the end of November."],
+     ["L2","The handover was completed last Friday, and the new owner has run two batches."],
+     ["L3","交接包里有治具图纸、验证报告和联系人清单。","The handover pack includes the fixture drawing, the validation report, and the contact list."]],
+ chk:"冠词 · 单复数 · 介词",
+ sc:["项目转手","离岗前交接"]},
+
+{n:25,p:2,fn:"会议发言",en:"Speaking in meetings",
+ skel:"Can I add one point on [X]?",
+ vars:[["回到话题","Coming back to [X], I have one concern."],
+       ["顺着说","Just to build on that, [X]."],
+       ["限时","One quick point, then I will stop."]],
+ ex:[["L1","Can I add one point on the schedule? The weekend window is not confirmed yet."],
+     ["L2","Coming back to what you said earlier, the ECN is still open."],
+     ["L3","补充一点：如果两台设备同时峰值，我们还需要一个备用方案。","Can I add one point? If both programs peak at the same time, we still need a backup plan."]],
+ chk:"冠词 · 介词 · 语序",
+ sc:["30 人周会插话","客户评审会提问"]},
+
+{n:26,p:2,fn:"复盘周 · 巩固 P2",en:"Review week",
+ skel:"（不学新骨架）从 W14–W25 挑 3 个，各造 2 句 L3。",
+ vars:[["重点","澄清、异议、方案三类最容易卡，优先重练。"],
+       ["自测","听一段会议录音，用 W15 复述 3 句。"],
+       ["记录","写 2 条“想说但说不出来”的句子。"]],
+ ex:[["L1","把 W18 的异议句换成你上周真实反对的那件事。"],
+     ["L2","把 W22 的风险句改成过去时，讲已经发生的风险。"],
+     ["L3","用 W19 给建议的骨架，写一句你周一要提的改善。"]],
+ chk:"全部五条",
+ sc:["季度中期复盘","下一阶段目标"]},
+
+{n:27,p:3,fn:"汇报结果",en:"Reporting results",
+ skel:"The result: [X] went from [A] to [B].",
+ vars:[["幅度","We improved [X] by [N] percent."],
+       ["倍数","The output is now four times the original."],
+       ["省下","We freed up [N] operators / [N] square meters."]],
+ ex:[["L1","The result: capacity went from two units per day to eight."],
+     ["L2","Last quarter the false rejection rate was three percent; now it is under one percent."],
+     ["L3","结果：误报率从 3% 降到 0.5%，每月少停线 6 小时。","The result: the false rejection rate dropped from three percent to 0.5 percent, which saved six hours of downtime per month."]],
+ chk:"数字与连字符 · 冠词 · 时态",
+ sc:["半年汇报","项目结项"]},
+
+{n:28,p:3,fn:"因果链",en:"Cause and effect chain",
+ skel:"[A] led to [B], which is why [C].",
+ vars:[["结果","As a result of [X], we [Y]."],
+       ["解释变更","That is why we changed [X]."],
+       ["多因","Two things caused it: [A] and [B]."]],
+ ex:[["L1","The old images stayed on the station, which is why the analyzer read them as valid."],
+     ["L2","Two programs needed different specs, so one station needed two settings."],
+     ["L3","因为两个项目规格不同，所以我们做了软件自动切换。","Because the two programs needed different specs, we built an automatic software switch."]],
+ chk:"从句 · 冠词 · 介词",
+ sc:["解释改版原因","复盘失败链路"]},
+
+{n:29,p:3,fn:"让步",en:"Conceding",
+ skel:"While [X] is true, [Y] is still the case.",
+ vars:[["承认但","Admittedly [X], but [Y]."],
+       ["即使","Even though [X], we still need [Y]."],
+       ["两面","On one hand [X]; on the other hand [Y]."]],
+ ex:[["L1","While the carrier works for both units, the calibration time is still longer."],
+     ["L2","Even though the tool was validated, the customer asked for one more batch."],
+     ["L3","虽然成本降了，但维护工作量增加了，这点要说清楚。","While the cost went down, the maintenance workload went up, and we should be clear about that."]],
+ chk:"连词 · 冠词 · 比较级",
+ sc:["承认方案缺点","回应质疑"]},
+
+{n:30,p:3,fn:"权衡",en:"Trade-offs",
+ skel:"We are trading [X] for [Y]; the question is whether [Z] is acceptable.",
+ vars:[["取舍","The trade-off is [X] versus [Y]."],
+       ["只能选一","We can have [X], but not [Y] at the same time."],
+       ["倾向","I lean towards [X], because [reason]."]],
+ ex:[["L1","We are trading speed for risk; the question is whether one week of delay is acceptable."],
+     ["L2","Last time we chose speed, and we paid for it in rework."],
+     ["L3","我们要在成本和安全之间做取舍，我倾向安全。","We have to trade cost against safety; I lean towards safety."]],
+ chk:"介词 · 冠词 · 比较级",
+ sc:["预算与工期冲突","质量与速度冲突"]},
+
+{n:31,p:3,fn:"推动决策",en:"Driving a decision",
+ skel:"We need a decision on [X] by [date], or we will [consequence].",
+ vars:[["二选一","The options are A and B; please confirm which one."],
+       ["窗口","Without a decision, we lose the window."],
+       ["升级","If no decision by [date], I will escalate to [role]."]],
+ ex:[["L1","We need a decision on the second tool by Friday, or we lose the November slot."],
+     ["L2","We asked for the same decision last month, and the delay cost us a week."],
+     ["L3","请在周三前定下来，否则排期只能推到下个月。","Please make the decision by Wednesday; otherwise the schedule moves to next month."]],
+ chk:"介词 · 冠词 · 时态",
+ sc:["催高层拍板","跨部门要承诺"]},
+
+{n:32,p:3,fn:"处理冲突",en:"Handling conflict",
+ skel:"Let's separate the facts from the opinions: [facts].",
+ vars:[["只讲事实","The facts are [X]; the rest is interpretation."],
+       ["不对人","We are not blaming; we are closing the gap."],
+       ["回到机制","The question is what rule we need."]],
+ ex:[["L1","Let us separate the facts: there was no handover record, and the damage was found after the test."],
+     ["L2","Last time the discussion became personal; this time we kept it technical."],
+     ["L3","我们先把事实列清楚：没有工单、没有交接、测试后才发现的损伤。","Let us separate the facts: no work order, no handover record, and the damage was found after the test."]],
+ chk:"冠词 · 时态 · 单复数",
+ sc:["部门间责任争议","客户投诉定责"]},
+
+{n:33,p:3,fn:"向上汇报",en:"Reporting upward",
+ skel:"The headline is [X]; here are three points.",
+ vars:[["一句","In one sentence: [X]."],
+       ["三点","Three points: status, risk, ask."],
+       ["要什么","The decision I need is [X]."]],
+ ex:[["L1","The headline is: capacity doubled, cost avoided, one decision needed."],
+     ["L2","Last quarter I reported the same three points, and the decision came in two days."],
+     ["L3","一句话：产能翻倍，没买设备，需要你批一个夜班。","In one sentence: capacity doubled, no new equipment, and I need your approval for one night shift."]],
+ chk:"冠词 · 语序 · 时态",
+ sc:["VP 一分钟汇报","紧急升级"]},
+
+{n:34,p:3,fn:"解释取舍",en:"Explaining a choice",
+ skel:"We chose [X] over [Y] because [reason].",
+ vars:[["为什么不选","The reason we did not choose [Y] is [X]."],
+       ["代价","[X] was cheaper, but [Y] was safer."],
+       ["前提","We chose it on the condition that [X]."]],
+ ex:[["L1","We chose the shared carrier over a second tool because it saves 450 thousand dollars."],
+     ["L2","We chose speed last time, and it cost us one escape."],
+     ["L3","我们没选第二台设备，是因为场地不够，而且周期太长。","We did not choose the second tool because we did not have the space, and the lead time was too long."]],
+ chk:"介词 · 冠词 · 时态",
+ sc:["方案答辩","审计说明"]},
+
+{n:35,p:3,fn:"条件与预测",en:"Conditionals & predictions",
+ skel:"If we [do X], we will [see Y] within [time].",
+ vars:[["只要","As long as [X], [Y] will hold."],
+       ["否则","If [X] does not happen, we will [Y]."],
+       ["除非","Unless [X], we cannot [Y]."]],
+ ex:[["L1","If we add a night shift, we will clear the backlog within two weeks."],
+     ["L2","If the parts had arrived on time, we would have finished last week."],
+     ["L3","只要周五前拿到批准，我们就能赶上这个窗口。","As long as we get the approval by Friday, we can still catch the window."]],
+ chk:"条件句时态 · 冠词 · 介词",
+ sc:["排期承诺","资源假设"]},
+
+{n:36,p:3,fn:"虚拟与反事实",en:"Unreal past",
+ skel:"If we had [done X], we would have [result].",
+ vars:[["倒装","Had we [X], we would not have [Y]."],
+       ["换位","If I were you, I would [X]."],
+       ["教训","If we had asked one more question, we would have caught it."]],
+ ex:[["L1","If we had purged the old images, the batch would not have failed."],
+     ["L2","Had we validated earlier, we would have found the conflict in one day."],
+     ["L3","如果当时多问一句，就不会有这个批量问题。","If we had asked one more question at that time, this batch failure would not have happened."]],
+ chk:"虚拟语气 · 冠词 · 时态",
+ sc:["事故复盘","面试讲教训"]},
+
+{n:37,p:3,fn:"推测",en:"Speculating",
+ skel:"It is likely that [X]; I suspect [Y].",
+ vars:[["很可能","Most probably [X]."],
+       ["但需数据","My guess is [X], but I need data."],
+       ["排除","I have ruled out [X]."]],
+ ex:[["L1","It is likely that the drift comes from the sensor, not the pump."],
+     ["L2","I suspected the firmware, but the logs showed a connection issue."],
+     ["L3","我怀疑是电磁干扰，但还需要一组对照数据。","I suspect electromagnetic interference, but I still need a set of comparison data."]],
+ chk:"情态 · 冠词 · 介词",
+ sc:["根因初判","风险预判"]},
+
+{n:38,p:3,fn:"总结归纳",en:"Summarising",
+ skel:"To sum up: [X], [Y], and [Z].",
+ vars:[["要点","The key takeaway is [X]."],
+       ["简短","In short, [X]."],
+       ["收口","Three things matter: [A], [B], [C]."]],
+ ex:[["L1","To sum up: one tool, two programs, and no manual step."],
+     ["L2","The key takeaway from last quarter was: validate first, then scale."],
+     ["L3","总结一下：产能翻倍、成本省了、还有两个项目可以复制。","To sum up: capacity doubled, cost was avoided, and two more programs can copy it."]],
+ chk:"冠词 · 单复数 · 语序",
+ sc:["会议收尾","汇报最后一页"]},
+
+{n:39,p:3,fn:"复盘周 · 巩固 P3",en:"Review week",
+ skel:"（不学新骨架）从 W27–W38 挑 3 个，各造 2 句 L3。",
+ vars:[["重点","因果链与让步最难，优先。"],
+       ["自测","用 W33 把本周工作压成三句话。"],
+       ["记录","写下 2 个“数字说不出口”的场景。"]],
+ ex:[["L1","把 W27 的结果句换成你自己的真实数字。"],
+     ["L2","用 W36 的虚拟句，写一句你对上次事故的反思。"],
+     ["L3","用 W38 总结你上周的会议。"]],
+ chk:"全部五条",
+ sc:["季度复盘","年度目标校准"]},
+
+{n:40,p:4,fn:"主持会议",en:"Chairing",
+ skel:"Let's start with [X], then move to [Y].",
+ vars:[["议程","The agenda has three items."],
+       ["控时","We have 30 minutes, so each item gets ten."],
+       ["收口","We will finish with owners and dates."]],
+ ex:[["L1","Let us start with the status, then move to the two decisions."],
+     ["L2","Last meeting we ran over time; this time each item gets ten minutes."],
+     ["L3","我们先过状态，再讨论方案，最后定时间和人。","Let us start with status, then discuss the options, and finish with the timeline and owners."]],
+ chk:"冠词 · 介词 · 并列结构",
+ sc:["主持周会","主持评审"]},
+
+{n:41,p:4,fn:"控场与打断",en:"Managing the room",
+ skel:"Sorry to interrupt — can we park that and come back at the end?",
+ vars:[["会后","Let us take that offline."],
+       ["推进","We are running short on time; let us move to the decision."],
+       ["回收","Back to the main question: [X]."]],
+ ex:[["L1","Sorry to interrupt — can we park the cost question and come back at the end?"],
+     ["L2","Last time we spent 20 minutes on a detail and missed the decision."],
+     ["L3","这个问题很好，但我们先放一放，最后五分钟专门讨论。","That is a good question, but let us park it and use the last five minutes for it."]],
+ chk:"介词 · 冠词 · 语序",
+ sc:["会议跑题","争论升级"]},
+
+{n:42,p:4,fn:"谈判与让步",en:"Negotiating",
+ skel:"If you can [X], we can [Y].",
+ vars:[["交换","We can accept [X] if [Y]."],
+       ["底线","Our bottom line is [X]."],
+       ["条件","We can do it on condition that [X]."]],
+ ex:[["L1","If you can accept a four-week lead time, we can keep the price."],
+     ["L2","We accepted the longer lead time last time, and it worked."],
+     ["L3","如果你们能承担一半的加急费用，我们就可以提前两周交付。","If you can cover half of the expedite cost, we can deliver two weeks earlier."]],
+ chk:"条件句 · 冠词 · 介词",
+ sc:["客户交期谈判","供应商议价"]},
+
+{n:43,p:4,fn:"正面反馈",en:"Positive feedback",
+ skel:"What worked well was [X].",
+ vars:[["点名","I want to highlight [X]."],
+       ["具体","The strength of your work is [X]."],
+       ["可复制","Let us make that the standard."]],
+ ex:[["L1","What worked well was the early escalation; it saved us a day."],
+     ["L2","What worked well last time was the daily update."],
+     ["L3","做得好的地方是：问题当天就上报了，没有拖到周末。","What worked well is that the issue was escalated the same day, not left to the weekend."]],
+ chk:"冠词 · 时态 · 介词",
+ sc:["团队复盘","下属评价"]},
+
+{n:44,p:4,fn:"改进反馈",en:"Constructive feedback",
+ skel:"One thing to improve is [X]; here is how.",
+ vars:[["差距","The gap I see is [X]."],
+       ["下次","Next time, please [X] before [Y]."],
+       ["具体动作","Here is what good looks like: [X]."]],
+ ex:[["L1","One thing to improve is the FA report: the conclusion needs to come first."],
+     ["L2","Last time the report came late; this time we need it by Thursday."],
+     ["L3","需要改进的是：结论先写，证据放后面。","One thing to improve: put the conclusion first and the evidence after it."]],
+ chk:"冠词 · 语序 · 时态",
+ sc:["报告点评","一对一沟通"]},
+
+{n:45,p:4,fn:"带人与教练",en:"Coaching",
+ skel:"Walk me through [X]; what is your plan?",
+ vars:[["先问","What would you do first?"],
+       ["要证据","Show me the data behind [X]."],
+       ["不给答案","If you were the owner, what would you decide?"]],
+ ex:[["L1","Walk me through the calibration steps; what would you do first?"],
+     ["L2","Last time I gave the answer directly; this time I asked questions first."],
+     ["L3","你先说说打算怎么做，我不给答案。","Walk me through your plan first; I will not give you the answer yet."]],
+ chk:"疑问句结构 · 冠词 · 时态",
+ sc:["带新人","授权前确认"]},
+
+{n:46,p:4,fn:"复盘失败",en:"Post-mortem",
+ skel:"The root cause was [X]; the lesson is [Y].",
+ vars:[["分层","We fixed it on two layers: [A] and [B]."],
+       ["区分","What went wrong was [X], not [Y]."],
+       ["机制","The rule now is: [X] before [Y]."]],
+ ex:[["L1","The root cause was old data on the station; the lesson is to purge before every run."],
+     ["L2","The first fix did not hold, so we added a second check."],
+     ["L3","根因是数据没清，教训是：每次验证前先清场。","The root cause was that the data was not cleared; the lesson is to purge before every validation."]],
+ chk:"时态 · 冠词 · 名词化",
+ sc:["质量事故复盘","客户投诉闭环"]},
+
+{n:47,p:4,fn:"跨部门推动",en:"Driving across functions",
+ skel:"Who owns [X], and by when?",
+ vars:[["一人一事","We need one owner per action."],
+       ["要确认","This needs [team] and [team] to agree."],
+       ["防回落","Let us write it into the process."]],
+ ex:[["L1","Who owns the carrier change, and by when?"],
+     ["L2","Last time two teams both assumed the other owned it."],
+     ["L3","这件事需要一个明确的责任人，不然两周后又回到原点。","This needs one clear owner; otherwise we will be back here in two weeks."]],
+ chk:"疑问句 · 介词 · 冠词",
+ sc:["跨部门项目启动","接口界面争议"]},
+
+{n:48,p:4,fn:"高层简报",en:"Executive brief",
+ skel:"Situation, action, result: [X], [Y], [Z].",
+ vars:[["一页","One page, three lines."],
+       ["要件","The decision I need today is [X]."],
+       ["兜底","If no decision, the fallback is [X]."]],
+ ex:[["L1","Situation: two tools needed. Action: one shared carrier. Result: 450 thousand avoided."],
+     ["L2","Last quarter we reported the same case in one page, and the decision took two days."],
+     ["L3","现状、动作、结果，三行讲完，最后一行是要你批的钱。","Situation, action, result — three lines. The last line is the budget I need approved."]],
+ chk:"名词化 · 冠词 · 时态",
+ sc:["季度业务汇报","投资申请"]},
+
+{n:49,p:4,fn:"复杂条件",en:"Complex conditions",
+ skel:"As long as [X], we can [Y]; unless [Z], we will [W].",
+ vars:[["前提","Provided that [X], [Y]."],
+       ["有条件同意","We can proceed on condition that [X]."],
+       ["双重","If [X] and [Y], then [Z]."]],
+ ex:[["L1","As long as the parts arrive by Thursday, we can keep the weekend window."],
+     ["L2","Unless the ECN is approved, we cannot release the design."],
+     ["L3","只要客户不追加测试项，我们就能按原计划交付。","As long as the customer does not add test items, we can deliver on the original plan."]],
+ chk:"条件句 · 冠词 · 介词",
+ sc:["合同条款沟通","项目放行条件"]},
+
+{n:50,p:4,fn:"礼貌与间接",en:"Polite indirectness",
+ skel:"I was wondering if you could [X].",
+ vars:[["试探","Would it be possible to [X]?"],
+       ["致谢式","I would appreciate it if you could [X]."],
+       ["缓冲","I might be missing something, but [X]."]],
+ ex:[["L1","I was wondering if you could share the ECN number by Friday."],
+     ["L2","I was hoping we could revisit the timeline next week."],
+     ["L3","方便的话，能不能把上一次的验证报告也发我一份？","If it is convenient, would it be possible to send me the previous validation report as well?"]],
+ chk:"介词 · 冠词 · 语序",
+ sc:["催客户资料","对上级提要求"]},
+
+{n:51,p:4,fn:"收尾与跟进",en:"Closing & following up",
+ skel:"To close: [X] by [date], [Y] by [date]; I will follow up on [Z].",
+ vars:[["行动项","Action items: [A] and [B]."],
+       ["纪要","I will send a summary today."],
+       ["闭环","I will confirm once it is done."]],
+ ex:[["L1","To close: carrier by Friday, Flames template by next Wednesday; I will follow up on both."],
+     ["L2","Last time we closed without owners, and nothing moved."],
+     ["L3","收尾：两个动作、两个日期、两个责任人，我今天发纪要。","To close: two actions, two dates, two owners. I will send the summary today."]],
+ chk:"介词 · 冠词 · 单复数",
+ sc:["会议纪要","项目周报收尾"]},
+
+{n:52,p:4,fn:"全年复盘与下一步",en:"Year review",
+ skel:"（不学新骨架）从 52 周里挑 5 个最不熟的，各造 2 句 L3。",
+ vars:[["盘点","哪些骨架你现在 10 秒内能说出？"],
+       ["缺口","哪些功能你还没在真实场景用过？"],
+       ["下一年","把缺口排成新的 13 周循环。"]],
+ ex:[["L1","选 5 个骨架，各写 1 句 L1。"],
+     ["L2","选 3 个骨架，改成过去时各 1 句。"],
+     ["L3","用 W48 的骨架，写你下一年要报给高层的三行。"]],
+ chk:"全部五条",
+ sc:["年度总结","下一年目标"]}
+];
+
+const PHASE_NAME = {1:"P1 交易型",2:"P2 协调型",3:"P3 论证型",4:"P4 高级"};
+const DAYS = [
+ ["周一","读 2 句原料 → 拆骨架 → 造 L1（用场景 1）"],
+ ["周二","造 L2：改时态或换主语（用场景 2）"],
+ ["周三","造 L3：写中文 → 自己译，不看原句 → 发给 AI 批改"],
+ ["周四","练变体：换动词 / 换人 / 加 for"],
+ ["周五","第二句 L3：换一个场景再说一遍"],
+ ["周六","即用即造：当天真实英文消息，先自己写"],
+ ["周日","录音 7 句 · 数卡顿 · 记 1 条“骨架装不下”"]
+];
+
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+
+function weekIndexOfToday(){
+  const now = new Date();
+  const d0 = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const days = Math.floor((d0 - START) / 86400000);
+  return {days:days, week: Math.floor(days/7) + 1};
+}
+
+function render(){
+  const box = document.getElementById("weeks");
+  const {days, week} = weekIndexOfToday();
+  const cur = Math.min(Math.max(week,1),52);
+
+  box.innerHTML = WEEKS.map(w=>{
+    const isCur = w.n === cur;
+    const ex = w.ex.map(e=>{
+      if(e.length===3){
+        return '<li><span class="lv">'+e[0]+'</span>'+esc(e[1])+
+               '<span class="zh">→ '+esc(e[2])+'</span></li>';
+      }
+      return '<li><span class="lv">'+e[0]+'</span>'+esc(e[1])+'</li>';
+    }).join("");
+    const vars = w.vars.map(v=>'<div class="var"><em>'+esc(v[0])+'</em>'+esc(v[1])+'</div>').join("");
+    const dayHtml = DAYS.map((d,i)=>{
+      const extra = (i===0||i===4) && w.sc ? '（'+esc(w.sc[i===0?0:1]||"")+'）' : '';
+      return '<div class="day"><b>'+d[0]+'</b><span>'+d[1]+extra+'</span></div>';
+    }).join("");
+    return '<details class="week p'+w.p+(isCur?' current':'')+'" data-n="'+w.n+'" data-p="'+w.p+'" '+(isCur?'open':'')+'>'+
+      '<summary>'+
+        '<div class="wnum">W'+String(w.n).padStart(2,"0")+'</div>'+
+        '<div class="wtitle"><b>'+esc(w.fn)+' · '+esc(w.en)+'</b><span>'+PHASE_NAME[w.p]+' · 骨架：'+esc(w.skel.slice(0,52))+(w.skel.length>52?'…':'')+'</span></div>'+
+        (isCur?'<span class="badge">本周</span>':'')+
+      '</summary>'+
+      '<div class="wbody">'+
+        '<div class="row"><div class="k">核心骨架</div><div class="skel">'+esc(w.skel)+'</div></div>'+
+        '<div class="row"><div class="k">三个变体</div><div class="vars">'+vars+'</div></div>'+
+        '<div class="row"><div class="k">例句（L1 换词 / L2 换时态 / L3 反译）</div><ul class="ex">'+ex+'</ul></div>'+
+        '<div class="row"><div class="k">本周七天</div><div class="days">'+dayHtml+'</div></div>'+
+        '<div class="row"><div class="k">三查定额</div><div class="chk">本周只查：<b>'+esc(w.chk)+'</b> —— 其余错误先放着，下周再收。</div></div>'+
+      '</div></details>';
+  }).join("");
+
+  // header numbers
+  const dLabel = (()=>{const n=new Date();return n.getFullYear()+"."+String(n.getMonth()+1).padStart(2,"0")+"."+String(n.getDate()).padStart(2,"0");})();
+  document.getElementById("dateLabel").textContent = dLabel;
+  const clampedWeek = Math.min(Math.max(week,1),52);
+  document.getElementById("weekLabel").textContent = week<1 ? "未开始" : "W"+String(clampedWeek).padStart(2,"0")+(week>52?"（已完成）":"");
+  document.getElementById("mWeek").textContent = week<1 ? "未开始" : "W"+String(clampedWeek).padStart(2,"0");
+  document.getElementById("mDays").textContent = Math.max(days,0)+" 天";
+  document.getElementById("mLeft").textContent = Math.max(364-Math.max(days,0),0)+" 天";
+  document.getElementById("barFill").style.width = Math.min(Math.max((Math.max(days,0)/364)*100,0),100).toFixed(1)+"%";
+
+  window.__cur = clampedWeek;
+  setTimeout(scrollToCurrent, 120);
+}
+
+function scrollToCurrent(){
+  const el = document.querySelector('.week[data-n="'+window.__cur+'"]');
+  if(el){ el.scrollIntoView({behavior:"smooth", block:"start"}); }
+}
+
+function filterPhase(p){
+  document.querySelectorAll(".week").forEach(el=>{
+    el.style.display = (p==="all" || el.dataset.p===p) ? "" : "none";
+  });
+}
+
+document.getElementById("jumpBtn").addEventListener("click", ()=>{
+  filterPhase("all");
+  document.querySelectorAll("#phaseNav button").forEach(b=>b.classList.toggle("on", b.dataset.p==="all"));
+  scrollToCurrent();
+});
+
+document.querySelectorAll("#phaseNav button").forEach(b=>{
+  b.addEventListener("click", ()=>{
+    document.querySelectorAll("#phaseNav button").forEach(x=>x.classList.remove("on"));
+    b.classList.add("on");
+    filterPhase(b.dataset.p);
+    if(b.dataset.p==="all") scrollToCurrent();
+    else document.querySelector(".week.p"+b.dataset.p).scrollIntoView({behavior:"smooth",block:"start"});
+  });
+});
+
+render();
+</script>
+</body>
+</html>
