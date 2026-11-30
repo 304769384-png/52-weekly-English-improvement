@@ -17,11 +17,12 @@ enum class WifiKeyboardPage {
     Symbols,
 };
 
-// Content blocks of a week, cycled with the OK button.
+// Content blocks of a week, cycled with the OK button. One block per page so
+// nothing ever needs scrolling (the device has no touch screen).
 enum class PlanSection {
     Skeleton = 0,  // 骨架（主视图）
-    Variants,      // 三个变体
-    Examples,      // 例句 L1/L2/L3
+    Var1, Var2, Var3,   // 三个变体
+    ExL1, ExL2, ExL3,   // 例句 L1/L2/L3
     Days,          // 七天节奏
     Check,         // 三查定额
     Count,

@@ -3,6 +3,11 @@ build/
 managed_components/
 sdkconfig.old
 
+# Generated at build time (CI regenerates these)
+tools/fonts/*.ttf
+main/pod_font.c
+main/pod_font_cjk.c
+
 # Local tooling
 .vscode/
 .idea/
@@ -12,3 +17,6 @@ sdkconfig.old
 # Never commit device credentials or flash dumps
 nvs_backup*
 *.nvs
+
+# Python cache
+tools/plan/__pycache__/

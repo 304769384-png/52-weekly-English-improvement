@@ -697,7 +697,8 @@ void input_task(void *) {
             render();
         } else if (message.event == BSP_BTN_CLICK && message.button == BSP_BTN_OK) {
             s_section = static_cast<PlanSection>(
-                (static_cast<unsigned>(s_section) + 1) % 5);
+                (static_cast<unsigned>(s_section) + 1) %
+                static_cast<unsigned>(PlanSection::Count));
             render();
         } else if (message.event == BSP_BTN_LONG && message.button == BSP_BTN_OK) {
             s_settings_mode.store(true);

@@ -31,7 +31,12 @@ constexpr uint32_t kRed = 0xFF5D62;
 // Phase colors mirror the HTML plan: P1 green, P2 blue, P3 brown, P4 purple.
 constexpr uint32_t kPhaseColor[4] = {0x3D7A5A, 0x2F6690, 0x8A5A2B, 0x6A4C93};
 
-constexpr const char *kSectionNames[] = {"骨架", "变体", "例句", "七天", "三查"};
+constexpr const char *kSectionNames[] = {
+    "骨架", "变体 1", "变体 2", "变体 3",
+    "例句 L1", "例句 L2", "例句 L3", "七天", "三查",
+};
+constexpr unsigned kSectionCount =
+    static_cast<unsigned>(PlanSection::Count);
 
 constexpr std::size_t kWifiVisibleRows = 6;
 constexpr std::size_t kWifiMaxKeys = 34;
@@ -226,7 +231,7 @@ void build_top(const char *section_name) {
     if (section_name) {
         char chip[24];
         std::snprintf(chip, sizeof(chip), "%s %u/%u", section_name,
-                      static_cast<unsigned>(s_section) + 1, 5u);
+                      static_cast<unsigned>(s_section) + 1, kSectionCount);
         lv_obj_t *label = make_label(s_screen, chip, 12, 34, 110, kMuted);
         (void)label;
     }
@@ -310,41 +315,53 @@ void build_skeleton(const PlanWeek &week) {
     make_wrapped(s_screen, line, 12, content_top() + 172, 216, kText);
 }
 
-void build_variants(const PlanWeek &week) {
-    int y = content_top();
-    for (int i = 0; i < 3; ++i) {
-        lv_obj_t *card = make_box(s_screen, 12, y, 216, 60, kPanel, 7);
-        lv_obj_t *chip = make_label(card, week.vars[i].label, 8, 6, 190,
-                                    kAmber);
-        (void)chip;
-        make_wrapped(card, week.vars[i].text, 8, 24, 200, kText);
-        y += 66;
-    }
+void build_variant(const PlanWeek &week, int index) {
+    const PlanVar &variant = week.vars[index];
+    lv_obj_t *card = make_box(s_screen, 12, content_top(), 216, 150, kPanel, 8);
+    lv_obj_set_style_border_color(card, lv_color_hex(kAmber), 0);
+    lv_obj_set_style_border_width(card, 3, 0);
+    lv_obj_set_style_border_side(card, LV_BORDER_SIDE_LEFT, 0);
+
+    lv_obj_t *chip = make_box(card, 10, 10, 54, 20, kAmberSoft, 5);
+    lv_obj_t *label = make_label(chip, variant.label, 0, 2, 54, kAmber);
+    set_centered(label);
+    make_wrapped(card, variant.text, 10, 40, 194, kText);
+
+    char hint[48];
+    std::snprintf(hint, sizeof(hint), "变体 %d / 3 · 骨架不变，只换内容", index + 1);
+    make_label(s_screen, hint, 12, content_top() + 160, 216, kMuted);
 }
 
-void build_examples(const PlanWeek &week) {
-    // Scrollable container: L3 prompt + answer can exceed the viewport.
+void build_example(const PlanWeek &week, int index) {
+    const PlanExample &example = week.examples[index];
+    static const uint32_t kLevelColor[3] = {kGreen, 0x2F6690, kAmber};
+    const uint32_t color = kLevelColor[index & 3];
+
+    // Scrollable container: an L3 prompt plus its answer can exceed the
+    // viewport, and the device has no touch screen.
     lv_obj_t *cont = lv_obj_create(s_screen);
     lv_obj_remove_style_all(cont);
     lv_obj_set_pos(cont, 12, content_top());
-    lv_obj_set_size(cont, 216, 292 - content_top());
+    lv_obj_set_size(cont, 216, 296 - content_top());
     lv_obj_set_scrollbar_mode(cont, LV_SCROLLBAR_MODE_OFF);
+    lv_obj_set_style_pad_all(cont, 0, 0);
 
-    int y = 0;
-    const uint32_t lv_color[3] = {kGreen, 0x2F6690, kAmber};
-    for (int i = 0; i < 3; ++i) {
-        lv_obj_t *chip = make_box(cont, 0, y, 30, 18, lv_color[i], 4);
-        lv_obj_t *cl = make_label(chip, week.examples[i].level, 0, 2, 30,
-                                  kBackground, &lv_font_montserrat_14);
-        set_centered(cl);
-        make_wrapped(cont, week.examples[i].text, 38, y, 178, kText);
-        y += 46;
-        if (week.examples[i].answer) {
-            char line[160];
-            std::snprintf(line, sizeof(line), "→ %s", week.examples[i].answer);
-            make_wrapped(cont, line, 38, y - 8, 178, kMuted);
-            y += 40;
-        }
+    lv_obj_t *chip = make_box(cont, 0, 0, 34, 20, color, 4);
+    lv_obj_t *cl = make_label(chip, example.level, 0, 2, 34, kBackground,
+                              &lv_font_montserrat_14);
+    set_centered(cl);
+
+    lv_obj_t *prompt = make_wrapped(cont, example.text, 0, 30, 216, kText);
+    lv_obj_update_layout(cont);
+    int y = 30 + lv_obj_get_height(prompt) + 8;
+
+    if (example.answer) {
+        // English answers go up to ~130 characters; the 14 px Latin font keeps
+        // the longest ones inside the 232 px content area without scrolling.
+        make_wrapped(cont, example.answer, 0, y, 216, kAmber,
+                     &lv_font_montserrat_14);
+    } else {
+        make_label(cont, "复盘周：把句子说完整，再对照原周。", 0, y, 216, kMuted);
     }
 }
 
@@ -393,8 +410,12 @@ void build_plan() {
 
     switch (s_section) {
         case PlanSection::Skeleton: build_skeleton(week); break;
-        case PlanSection::Variants: build_variants(week); break;
-        case PlanSection::Examples: build_examples(week); break;
+        case PlanSection::Var1: build_variant(week, 0); break;
+        case PlanSection::Var2: build_variant(week, 1); break;
+        case PlanSection::Var3: build_variant(week, 2); break;
+        case PlanSection::ExL1: build_example(week, 0); break;
+        case PlanSection::ExL2: build_example(week, 1); break;
+        case PlanSection::ExL3: build_example(week, 2); break;
         case PlanSection::Days: build_days(week); break;
         case PlanSection::Check: build_check(week); break;
         case PlanSection::Count: break;
