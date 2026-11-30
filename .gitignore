@@ -20,3 +20,6 @@ nvs_backup*
 
 # Python cache
 tools/plan/__pycache__/
+
+# Local sdkconfig (sdkconfig.defaults is the source of truth)
+sdkconfig
