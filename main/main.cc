@@ -153,11 +153,11 @@ void start_sntp_once() {
     setenv("TZ", "CST-8", 1);
     tzset();
     esp_sntp_config_t config = ESP_NETIF_SNTP_DEFAULT_CONFIG("ntp.aliyun.com");
+    config.sync_cb = sntp_callback;
     config.start = true;
     config.server_from_dhcp = false;
     config.renew_servers_after_new_IP = false;
     esp_netif_sntp_init(&config);
-    esp_sntp_set_time_sync_notification_cb(sntp_callback);
 }
 
 int button_from_mv(int millivolts) {

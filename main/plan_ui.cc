@@ -69,6 +69,7 @@ constexpr const char *kSymbolKeys[] = {
 };
 
 lv_obj_t *s_screen;
+lv_font_t s_ui_font;
 lv_obj_t *s_clock;
 lv_obj_t *s_battery;
 lv_obj_t *s_sleep_timer;
@@ -116,7 +117,7 @@ lv_obj_t *make_box(lv_obj_t *parent, int x, int y, int width, int height,
 }
 
 lv_obj_t *make_label(lv_obj_t *parent, const char *text, int x, int y, int width,
-                     uint32_t color, const lv_font_t *font = &pod_font) {
+                     uint32_t color, const lv_font_t *font = &s_ui_font) {
     lv_obj_t *object = lv_label_create(parent);
     lv_label_set_text(object, text);
     lv_obj_set_pos(object, x, y);
@@ -130,7 +131,7 @@ lv_obj_t *make_label(lv_obj_t *parent, const char *text, int x, int y, int width
 
 lv_obj_t *make_wrapped(lv_obj_t *parent, const char *text, int x, int y,
                        int width, uint32_t color,
-                       const lv_font_t *font = &pod_font) {
+                       const lv_font_t *font = &s_ui_font) {
     lv_obj_t *object = make_label(parent, text, x, y, width, color, font);
     lv_label_set_long_mode(object, LV_LABEL_LONG_WRAP);
     lv_obj_set_style_text_align(object, LV_TEXT_ALIGN_LEFT, 0);
@@ -145,7 +146,7 @@ const lv_font_t *ssid_font(const char *ssid) {
     if (!ssid) return &lv_font_montserrat_14;
     for (const unsigned char *p = reinterpret_cast<const unsigned char *>(ssid);
          *p; ++p) {
-        if (*p >= 0x80) return &pod_font;
+        if (*p >= 0x80) return &s_ui_font;
     }
     return &lv_font_montserrat_14;
 }
@@ -327,7 +328,7 @@ void build_variant(const PlanWeek &week, int index) {
     set_centered(label);
     make_wrapped(card, variant.text, 10, 40, 194, kText);
 
-    char hint[48];
+    char hint[96];
     std::snprintf(hint, sizeof(hint), "变体 %d / 3 · 骨架不变，只换内容", index + 1);
     make_label(s_screen, hint, 12, content_top() + 160, 216, kMuted);
 }
@@ -436,7 +437,7 @@ void build_plan() {
 
 void build_config(const char *ssid, const char *url) {
     reset_transient_objects(Page::Config);
-    make_label(s_screen, "52 周句型计划", 12, 12, 216, kText, &pod_font);
+    make_label(s_screen, "52 周句型计划", 12, 12, 216, kText, &s_ui_font);
     lv_obj_t *tag = make_label(s_screen, "首次配网", 12, 45, 216, kAmber);
     set_centered(tag);
     s_pair_dot = make_box(s_screen, 112, 77, 16, 16, kRed, LV_RADIUS_CIRCLE);
@@ -509,7 +510,7 @@ void build_wifi_list(const WifiNetworkView *networks, std::size_t count,
                      std::size_t selected, bool scanning, const char *setup_ap_ssid,
                      bool can_cancel) {
     reset_transient_objects(Page::WifiList);
-    make_label(s_screen, "选择无线网络", 12, 12, 216, kText, &pod_font);
+    make_label(s_screen, "选择无线网络", 12, 12, 216, kText, &s_ui_font);
     s_wifi_state = make_label(s_screen, "", 12, 42, 216, kMuted);
     set_centered(s_wifi_state);
 
@@ -574,7 +575,7 @@ void build_wifi_keyboard(const char *ssid, std::size_t password_length,
                          WifiKeyboardPage page, std::size_t selected,
                          const char *status) {
     reset_transient_objects(Page::WifiKeyboard);
-    make_label(s_screen, "网络设置", 12, 10, 216, kText, &pod_font);
+    make_label(s_screen, "网络设置", 12, 10, 216, kText, &s_ui_font);
     s_wifi_keyboard_network = make_label(s_screen, "", 12, 39, 216, kAmber,
                                           &lv_font_montserrat_14);
     set_centered(s_wifi_keyboard_network);
@@ -609,7 +610,7 @@ void build_wifi_keyboard(const char *ssid, std::size_t password_length,
 
 void build_wifi_connecting(const char *ssid, const char *detail) {
     reset_transient_objects(Page::WifiConnecting);
-    make_label(s_screen, "正在连接无线网络", 12, 37, 216, kText, &pod_font);
+    make_label(s_screen, "正在连接无线网络", 12, 37, 216, kText, &s_ui_font);
     lv_obj_t *network = make_label(s_screen, ssid ? ssid : "WIFI", 12, 102, 216,
                                    kAmber, ssid_font(ssid));
     set_centered(network);
@@ -693,7 +694,7 @@ void build_settings(PlanSettingsPage page, std::size_t selected) {
     if (s_settings_selected >= item_count) s_settings_selected = 0;
 
     lv_obj_t *title = make_label(s_screen, title_text, 12, 13, 216, kText,
-                                 &pod_font);
+                                 &s_ui_font);
     set_centered(title);
     for (std::size_t i = 0; i < item_count; ++i) {
         const int y = first_y + static_cast<int>(i) * row_gap;
@@ -715,7 +716,7 @@ void build_saved_wifi(const char *const *ssids, std::size_t count,
     selected = std::min(selected, total - 1);
 
     lv_obj_t *title = make_label(s_screen, "已存网络", 12, 12, 216, kText,
-                                 &pod_font);
+                                 &s_ui_font);
     set_centered(title);
     lv_obj_t *state = make_label(s_screen,
                                  count ? "上下选择  确定设置" : "无保存网络",
@@ -736,7 +737,7 @@ void build_saved_wifi(const char *const *ssids, std::size_t count,
         const char *text = index < count ? ssids[index] : "返回";
         s_settings_labels[row] = make_label(
             s_settings_rows[row], text, 8, 6, 188, active ? kText : kMuted,
-            index < count ? ssid_font(text) : &pod_font);
+            index < count ? ssid_font(text) : &s_ui_font);
         set_centered(s_settings_labels[row]);
     }
     lv_obj_t *hint = make_label(s_screen, "长按确定返回", 12, 286, 216, kMuted);
@@ -749,7 +750,7 @@ void build_wifi_action(const char *ssid, std::size_t selected) {
     s_settings_selected = selected % 3;
     s_settings_row_count = 3;
     lv_obj_t *title = make_label(s_screen, "网络设置", 12, 13, 216, kText,
-                                 &pod_font);
+                                 &s_ui_font);
     set_centered(title);
     lv_obj_t *network = make_label(s_screen, ssid ? ssid : "WIFI", 12, 45, 216,
                                    kAmber, ssid_font(ssid));
@@ -773,7 +774,7 @@ void build_wifi_delete_confirm(const char *ssid, std::size_t selected) {
     s_settings_selected = selected % 2;
     s_settings_row_count = 2;
     lv_obj_t *title = make_label(s_screen, "确认删除", 12, 18, 216, kText,
-                                 &pod_font);
+                                 &s_ui_font);
     set_centered(title);
     lv_obj_t *network = make_label(s_screen, ssid ? ssid : "WIFI", 12, 55, 216,
                                    kAmber, ssid_font(ssid));
@@ -832,9 +833,11 @@ void timer_callback(lv_timer_t *) {
 
 bool plan_ui_init() {
     if (!bsp_lvgl_lock(1000)) return false;
-    // The compact UI font covers interface vocabulary; the GB2312 fallback
-    // supplies arbitrary Chinese characters in plan content.
-    lv_font_set_fallback(&pod_font, &pod_font_cjk);
+    // LVGL 9.6 exposes the fallback as a font field but no setter. pod_font is
+    // generated as const, so keep a mutable copy and point its fallback at the
+    // GB2312 font for arbitrary Chinese characters in plan content.
+    std::memcpy(&s_ui_font, &pod_font, sizeof(s_ui_font));
+    s_ui_font.fallback = &pod_font_cjk;
     s_screen = lv_obj_create(nullptr);
     lv_obj_remove_style_all(s_screen);
     lv_obj_set_style_bg_color(s_screen, lv_color_hex(kBackground), 0);

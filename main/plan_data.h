@@ -14,12 +14,14 @@ struct PlanVar {
     const char *label;
     const char *text;
 };
+typedef struct PlanVar PlanVar;
 
 struct PlanExample {
     const char *level;   // "L1" | "L2" | "L3"
     const char *text;    // L1/L2: English sentence; L3: Chinese prompt
-    const char *answer;  // L3: English answer; otherwise nullptr
+    const char *answer;  // L3: English answer; otherwise NULL
 };
+typedef struct PlanExample PlanExample;
 
 struct PlanWeek {
     uint8_t n;
@@ -32,6 +34,7 @@ struct PlanWeek {
     const char *check;      // self-check quota for the week
     const char *scenes[2];  // Monday / Friday real-life scenarios
 };
+typedef struct PlanWeek PlanWeek;
 
 extern const PlanWeek PLAN_WEEKS[52];
 extern const char *const PLAN_PHASE_NAMES[4];
